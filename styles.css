@@ -39,7 +39,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 }
 .sky {
   position: fixed; inset: 0; z-index: -1;
-  background: url("assets/sky.webp") center 70% / cover no-repeat;
+  background: url("assets/sky.webp?v=3") center 70% / cover no-repeat;
 }
 .flight {
   position: absolute; z-index: 25;
@@ -270,7 +270,7 @@ label { display: block; font: 500 15px/1.2 var(--print); color: var(--red); }
   .t-note { font-size: 18px; }
 }
 @media (max-width: 640px) {
-  .sky { background-image: url("assets/sky_mobile.webp"); background-position: center 30%; }
+  .sky { background-image: url("assets/sky_mobile.webp?v=3"); background-position: center 30%; }
   .title { width: min-content; font-size: min(17.5vw, 96px); white-space: nowrap; }
   .title br { display: inline; }
   .subtitle { flex-direction: column; margin: 8px 0 16px; font-size: clamp(19px, 5.6vw, 26px); }
