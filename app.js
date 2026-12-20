@@ -2,76 +2,89 @@
    НАСТРОЙКИ
    ========================================================= */
 const CONFIG = {
-  date: "2027-09-11",   // ⚠️ ЗАГЛУШКА — дата свадьбы, ГГГГ-ММ-ДД
-
-  // Вариант сбора ответов:
-  // false — гость вводит только своё имя (рекомендуем)
-  // true  — дополнительно поле «имя партнёра»; можно включить ссылкой ...?plus=1
-  allowPlusOne: false,
-
   // URL веб-приложения Google Apps Script (см. apps-script.gs / README.md).
-  // Пусто — ответы сохраняются только в браузере гостя (демо).
-  endpoint: "",
+  // Пусто = демо: ответ остаётся только в браузере гостя и никуда не уходит.
+  endpoint: "https://script.google.com/macros/s/AKfycbyELd5kDzd6wUN19hiQ05Xl5a6TIjr0iaYYgRABZccpSVfe8HG1Wx2UvZ8vyiXAItI8/exec",
 };
 
 const I18N = {
-  en: {
-    name1: "Maria",
-    name2: "Christian",
-    couple: "The newlyweds",
-    from: "From",
-    to: "To",
-    fromCity: "Your city",
-    toCity: "Turkey",
-    date: "Date",
-    note: "Details to follow with the official invitation.",
-    firstName: "First name",
-    lastName: "Last name",
-    partnerName: "Partner’s name",
-    optYes: "I’ll be there",
-    optMaybe: "Maybe — I’ll confirm with the official invitation",
-    optNo: "Sadly, I can’t make it",
-    submit: "Check-in",
-    errName: "Please enter your first and last name",
-    errStatus: "Please choose an answer",
-    errSend: "Something went wrong. Please try again.",
-    titleYes: "Checked in",
-    titleMaybe: "Standby",
-    titleNo: "Thank you",
-    msgYes: "Your seat is reserved. See you in Turkey!",
-    msgMaybe: "We’ve noted you as “maybe”. Final answer with the official invitation.",
-    msgNo: "We’ll miss you. Thank you for letting us know.",
-    change: "Change answer",
-    months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-  },
   ru: {
-    name1: "Мария",
-    name2: "Кристиан",
-    couple: "Молодожёны",
+    pageTitle: "Save the Date · Маша и Крис",
+    wedding: "Свадьба Маши и Криса",
+    whenWhere: "18 сентября 2027 · Чешме, Турция",
+    passLabel: "Ваш посадочный талон",
+    passenger: "Пассажир",
+    guest: "Дорогой гость",
     from: "Откуда",
     to: "Куда",
     fromCity: "Ваш город",
-    toCity: "Турция",
+    toCity: "Чешме, Турция",
     date: "Дата",
-    note: "Подробности — в официальном приглашении.",
-    firstName: "Имя",
+    flight: "Рейс",
+    cls: "Класс",
+    clsVal: "Гость",
+    dateVal: "18 сентября 2027",
+    cta: "Подтвердите, что приедете",
+    note: "Подробности в официальном приглашении",
+    ciTitle: "Регистрация на свадьбу Маши и Криса",
     lastName: "Фамилия",
-    partnerName: "Имя партнёра",
+    firstName: "Имя",
+    partner: "Партнёр, если приедете вдвоём (необязательно)",
+    answer: "Ваш ответ",
     optYes: "Точно буду",
-    optMaybe: "Возможно — точно скажу при получении официального приглашения",
-    optNo: "К сожалению, не смогу",
-    submit: "Check-in",
-    errName: "Пожалуйста, укажите имя и фамилию",
+    optMaybe: "Возможно, скажем точно при получении официального приглашения",
+    optNo: "Не смогу",
+    errName: "Пожалуйста, укажите фамилию и имя",
     errStatus: "Пожалуйста, выберите ответ",
     errSend: "Не удалось отправить. Попробуйте ещё раз.",
-    titleYes: "Checked in",
-    titleMaybe: "Standby",
-    titleNo: "Спасибо",
-    msgYes: "Ваше место забронировано. До встречи в Турции!",
-    msgMaybe: "Мы отметили вас как «возможно». Окончательный ответ — с официальным приглашением.",
-    msgNo: "Будем скучать. Спасибо, что дали знать.",
+    and: "и",
+    titleYes: "Вы зарегистрированы",
+    titleMaybe: "Спасибо, записали",
+    titleNo: "Спасибо, что сказали",
+    msgYes: "До встречи в Чешме! Подробности пришлём в официальном приглашении.",
+    msgMaybe: "Ждём точный ответ, когда получите официальное приглашение.",
+    msgNo: "Очень жаль, будем скучать.",
     change: "Изменить ответ",
-    months: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
+    close: "Закрыть",
+  },
+  de: {
+    pageTitle: "Save the Date · Mascha und Chris",
+    wedding: "Hochzeit von Mascha und Chris",
+    whenWhere: "18. September 2027 · Çeşme, Türkei",
+    passLabel: "Boarding Pass",
+    passenger: "Passagier",
+    guest: "Liebe Gäste",
+    from: "Von",
+    to: "Nach",
+    fromCity: "Eure Stadt",
+    toCity: "Çeşme, Türkei",
+    date: "Datum",
+    flight: "Flug",
+    cls: "Klasse",
+    clsVal: "Gast",
+    dateVal: "18. September 2027",
+    cta: "Sagt uns, ob ihr dabei seid",
+    note: "Details folgen mit der offiziellen Einladung",
+    ciTitle: "Check-in für die Hochzeit von Mascha und Chris",
+    lastName: "Nachname",
+    firstName: "Vorname",
+    partner: "Begleitung, falls ihr zu zweit kommt (optional)",
+    answer: "Eure Antwort",
+    optYes: "Auf jeden Fall dabei",
+    optMaybe: "Vielleicht, wir sagen nach Erhalt der offiziellen Einladung verbindlich Bescheid",
+    optNo: "Leider nicht dabei",
+    errName: "Bitte Nachnamen und Vornamen eintragen",
+    errStatus: "Bitte eine Antwort auswählen",
+    errSend: "Senden fehlgeschlagen. Bitte versucht es noch einmal.",
+    and: "und",
+    titleYes: "Ihr seid eingecheckt",
+    titleMaybe: "Danke, ist notiert",
+    titleNo: "Danke fürs Bescheidsagen",
+    msgYes: "Wir sehen uns in Çeşme! Details folgen mit der offiziellen Einladung.",
+    msgMaybe: "Gebt uns verbindlich Bescheid, sobald ihr die offizielle Einladung habt.",
+    msgNo: "Wie schade, ihr werdet uns fehlen.",
+    change: "Antwort ändern",
+    close: "Schließen",
   },
 };
 
@@ -80,22 +93,20 @@ const I18N = {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const params = new URLSearchParams(location.search);
-const STORE = "std_checkin_v2";
-const allowPlus = CONFIG.allowPlusOne || params.get("plus") === "1";
+const STORE = "std_checkin_v3";
 
-/* ---------- язык: по умолчанию английский ---------- */
-let lang = params.get("lang") || localStorage.getItem("std_lang") || "en";
-if (!I18N[lang]) lang = "en";
+/* ---------- язык: ?lang=de → прошлый выбор → язык браузера → русский ---------- */
+let lang = [params.get("lang"), localStorage.getItem("std_lang"), (navigator.language || "").slice(0, 2).toLowerCase()]
+  .find((l) => l === "ru" || l === "de") || "ru";
 
 function render() {
   const t = I18N[lang];
   document.documentElement.lang = lang;
+  document.title = t.pageTitle;
   $$("[data-i18n]").forEach((el) => (el.textContent = t[el.dataset.i18n]));
   $$(".lang button").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
-  const d = new Date(CONFIG.date + "T12:00:00");
-  $("#dateVal").textContent = lang === "ru"
-    ? `${d.getDate()} ${t.months[d.getMonth()]} ${d.getFullYear()}`
-    : `${d.getDate()} ${t.months[d.getMonth()]} ${d.getFullYear()}`;
+  $("#closeCheckin").setAttribute("aria-label", t.close);
+  $("#ciError").textContent = "";
   const saved = load();
   if (saved && !$("#ciDone").hidden) showDone(saved);
 }
@@ -108,25 +119,9 @@ $$(".lang button").forEach((b) =>
   })
 );
 
-/* ---------- видео неба: отдельный ролик для мобильных ---------- */
-(function sky() {
-  const v = $("#skyVideo");
-  const mobile = matchMedia("(max-width: 640px)").matches;
-  if (mobile) v.poster = "assets/sky_mobile.webp";
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  v.src = mobile ? "assets/sky-mobile.mp4" : "assets/sky.mp4";
-  v.play().catch(() => {});
-  // iOS в режиме энергосбережения может не запустить автоплей — пробуем при первом касании
-  addEventListener("touchstart", () => v.paused && v.play().catch(() => {}), { once: true, passive: true });
-})();
-
-/* ---------- плавное появление ---------- */
-requestAnimationFrame(() => document.body.classList.add("ready"));
-
 /* ---------- check-in ---------- */
 const ci = $("#checkin");
 const form = $("#ciForm");
-$("#partnerField").hidden = !allowPlus;
 
 function load() {
   try { return JSON.parse(localStorage.getItem(STORE)); } catch { return null; }
@@ -159,7 +154,8 @@ function showForm(prefill) {
   if (prefill) {
     form.firstName.value = prefill.firstName;
     form.lastName.value = prefill.lastName;
-    form.partner.value = prefill.partner || "";
+    form.partnerLast.value = prefill.partnerLast || "";
+    form.partnerFirst.value = prefill.partnerFirst || "";
     const r = form.querySelector(`input[name=status][value=${prefill.status}]`);
     if (r) r.checked = true;
   }
@@ -171,7 +167,10 @@ function showDone(rec) {
   form.hidden = true;
   $("#ciDone").hidden = false;
   $("#doneTitle").textContent = t["title" + key];
-  $("#doneName").textContent = `${rec.firstName} ${rec.lastName}` + (rec.partner ? ` & ${rec.partner}` : "");
+  $("#doneName").textContent = [
+    `${rec.firstName} ${rec.lastName}`,
+    `${rec.partnerFirst} ${rec.partnerLast}`.trim(),
+  ].filter(Boolean).join(` ${t.and}\n`);
   $("#doneMsg").textContent = t["msg" + key];
 }
 
@@ -195,7 +194,8 @@ form.addEventListener("submit", async (e) => {
     id: prev?.id || (crypto.randomUUID ? crypto.randomUUID() : Date.now() + Math.random().toString(16).slice(2)),
     lastName: ln,
     firstName: fn,
-    partner: allowPlus ? form.partner.value.trim() : "",
+    partnerLast: form.partnerLast.value.trim(),
+    partnerFirst: form.partnerFirst.value.trim(),
     status,
     lang,
     ts: new Date().toISOString(),
@@ -206,17 +206,18 @@ form.addEventListener("submit", async (e) => {
   try {
     if (CONFIG.endpoint) {
       // text/plain — чтобы Google Apps Script принял запрос без CORS-preflight
-      await fetch(CONFIG.endpoint, {
+      const res = await fetch(CONFIG.endpoint, {
         method: "POST",
-        mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(rec),
       });
+      // успех показываем, только если таблица подтвердила запись
+      if (!(await res.json()).ok) throw new Error("not saved");
     }
     localStorage.setItem(STORE, JSON.stringify(rec));
     showDone(rec);
   } catch {
-    err.textContent = t.errSend;
+    err.textContent = I18N[lang].errSend;
   } finally {
     btn.disabled = false;
   }

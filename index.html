@@ -1,67 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Maria & Christian — Save the Date</title>
-  <meta name="description" content="Save the date">
+  <title>Save the Date · Маша и Крис</title>
+  <meta name="description" content="Свадьба Маши и Криса · 18 сентября 2027 · Чешме, Измир, Турция">
   <meta name="theme-color" content="#6f9fd6">
-  <meta name="claude:search" content="A minimalist save-the-date wedding website with a looping video of a passenger airliner crossing a sunrise sky and an elegant boarding pass with a check-in form for guests. English and Russian. Also called wedding RSVP page or travel-themed invitation.">
-  <meta property="og:title" content="Maria & Christian — Save the Date">
+  <meta name="claude:search" content="A minimalist save-the-date wedding website with an animated passenger airliner crossing a sunrise sky and an elegant boarding pass with a check-in form for guests. Russian and German. Also called wedding RSVP page or travel-themed invitation.">
+  <meta property="og:title" content="Save the Date · Маша и Крис">
+  <meta property="og:description" content="18 сентября 2027 · Чешме, Турция">
   <meta property="og:image" content="assets/sky.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Sofia+Sans+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <main class="stage">
-    <!-- небо + лайнер: зацикленное видео без звука и элементов управления -->
-    <div class="sky" aria-hidden="true">
-      <video class="sky-video" id="skyVideo" autoplay muted loop playsinline preload="auto"
-             disablepictureinpicture disableremoteplayback poster="assets/sky.webp"></video>
-    </div>
+    <div class="sky" aria-hidden="true"></div>
 
     <nav class="lang" aria-label="Language">
-      <button type="button" data-lang="en">EN</button>
       <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="de">DE</button>
     </nav>
 
     <div class="content">
-      <p class="title reveal">Save the Date</p>
+      <h1 class="title reveal">Save <br>the Date</h1>
+      <p class="subtitle reveal"><span data-i18n="wedding"></span><span data-i18n="whenWhere"></span></p>
 
-      <article class="pass reveal" id="pass">
-        <div class="pass-main">
-          <label data-i18n="couple"></label>
-          <h1 class="names"><span data-i18n="name1"></span> <em>&amp;</em> <span data-i18n="name2"></span></h1>
-
-          <div class="route">
-            <div>
-              <label data-i18n="from"></label>
-              <div class="v" data-i18n="fromCity"></div>
-            </div>
-            <svg class="jet" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
-            <div class="to">
-              <label data-i18n="to"></label>
-              <div class="v" data-i18n="toCity"></div>
-            </div>
+      <article class="ticket reveal">
+        <div class="t-main">
+          <header class="t-head">
+            <span class="t-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><span data-i18n="passLabel"></span></span>
+            <span class="t-flight">MC 1809</span>
+          </header>
+          <div class="f f-pax"><p class="k" data-i18n="passenger"></p><p class="v" data-i18n="guest"></p></div>
+          <div class="t-route">
+            <div class="f"><p class="k" data-i18n="from"></p><p class="v" data-i18n="fromCity"></p></div>
+            <div class="t-path" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+            <div class="f f-to"><p class="k" data-i18n="to"></p><p class="v" data-i18n="toCity"></p></div>
           </div>
+          <div class="t-row">
+            <div class="f"><p class="k" data-i18n="date"></p><p class="v" data-i18n="dateVal"></p></div>
+            <div class="f"><p class="k" data-i18n="cls"></p><p class="v" data-i18n="clsVal"></p></div>
+          </div>
+          <p class="t-note" data-i18n="note"></p>
         </div>
 
-        <div class="perf" aria-hidden="true"></div>
-
-        <div class="pass-stub">
-          <div>
-            <label data-i18n="date"></label>
-            <div class="v" id="dateVal"></div>
-          </div>
+        <div class="t-stub">
+          <p data-i18n="cta"></p>
           <button class="btn" type="button" id="openCheckin">Check-in</button>
         </div>
       </article>
+    </div>
 
-      <p class="note reveal" data-i18n="note"></p>
+    <!-- самолёт и след: отдельный слой поверх текста и блоков -->
+    <div class="flight" id="flight" aria-hidden="true">
+      <canvas id="trail"></canvas>
+      <canvas id="jet"></canvas>
     </div>
   </main>
 
@@ -73,35 +71,47 @@
 
     <div class="checkin-inner">
       <form class="card" id="ciForm" novalidate>
-        <p class="card-title">Check-in</p>
+        <div class="t-head" aria-hidden="true"><span class="t-label">Boarding Pass</span><span class="t-flight">MC 1809</span></div>
+        <h2 class="card-title" data-i18n="ciTitle"></h2>
 
         <div class="row2">
           <div class="input">
-            <label for="firstName" data-i18n="firstName"></label>
-            <input id="firstName" name="firstName" autocomplete="given-name">
+            <label for="lastName" data-i18n="lastName"></label>
+            <input id="lastName" name="lastName" autocomplete="family-name" maxlength="100">
           </div>
           <div class="input">
-            <label for="lastName" data-i18n="lastName"></label>
-            <input id="lastName" name="lastName" autocomplete="family-name">
+            <label for="firstName" data-i18n="firstName"></label>
+            <input id="firstName" name="firstName" autocomplete="given-name" maxlength="100">
           </div>
         </div>
 
-        <div class="input" id="partnerField" hidden>
-          <label for="partner" data-i18n="partnerName"></label>
-          <input id="partner" name="partner" autocomplete="off">
-        </div>
+        <fieldset class="partner">
+          <legend data-i18n="partner"></legend>
+          <div class="row2">
+          <div class="input">
+            <label for="partnerLast" data-i18n="lastName"></label>
+            <input id="partnerLast" name="partnerLast" autocomplete="off" maxlength="100">
+          </div>
+          <div class="input">
+            <label for="partnerFirst" data-i18n="firstName"></label>
+            <input id="partnerFirst" name="partnerFirst" autocomplete="off" maxlength="100">
+          </div>
+          </div>
+        </fieldset>
 
         <fieldset class="status">
+          <legend class="sr-only" data-i18n="answer"></legend>
           <label class="opt"><input type="radio" name="status" value="yes"><span data-i18n="optYes"></span></label>
           <label class="opt"><input type="radio" name="status" value="maybe"><span data-i18n="optMaybe"></span></label>
           <label class="opt"><input type="radio" name="status" value="no"><span data-i18n="optNo"></span></label>
         </fieldset>
 
         <p class="error" id="ciError" role="alert"></p>
-        <button class="btn btn-wide" type="submit" id="ciSubmit" data-i18n="submit"></button>
+        <button class="btn btn-wide" type="submit" id="ciSubmit">Check-in</button>
       </form>
 
       <div class="card done" id="ciDone" hidden>
+        <div class="t-head" aria-hidden="true"><span class="t-label">Boarding Pass</span><span class="t-flight">MC 1809</span></div>
         <p class="card-title" id="doneTitle"></p>
         <p class="done-name" id="doneName"></p>
         <p class="done-msg" id="doneMsg"></p>
@@ -111,5 +121,6 @@
   </section>
 
   <script src="app.js"></script>
+  <script src="flight.js"></script>
 </body>
 </html>
