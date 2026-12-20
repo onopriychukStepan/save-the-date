@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Maria & Christian — Save the Date</title>
+  <meta name="description" content="Save the date">
+  <meta name="theme-color" content="#6f9fd6">
+  <meta name="claude:search" content="A minimalist save-the-date wedding website with a looping video of a passenger airliner crossing a sunrise sky and an elegant boarding pass with a check-in form for guests. English and Russian. Also called wedding RSVP page or travel-themed invitation.">
+  <meta property="og:title" content="Maria & Christian — Save the Date">
+  <meta property="og:image" content="assets/sky.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <main class="stage">
+    <!-- небо + лайнер: зацикленное видео без звука и элементов управления -->
+    <div class="sky" aria-hidden="true">
+      <video class="sky-video" id="skyVideo" autoplay muted loop playsinline preload="auto"
+             disablepictureinpicture disableremoteplayback poster="assets/sky.webp"></video>
+    </div>
+
+    <nav class="lang" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ru">RU</button>
+    </nav>
+
+    <div class="content">
+      <p class="title reveal">Save the Date</p>
+
+      <article class="pass reveal" id="pass">
+        <div class="pass-main">
+          <label data-i18n="couple"></label>
+          <h1 class="names"><span data-i18n="name1"></span> <em>&amp;</em> <span data-i18n="name2"></span></h1>
+
+          <div class="route">
+            <div>
+              <label data-i18n="from"></label>
+              <div class="v" data-i18n="fromCity"></div>
+            </div>
+            <svg class="jet" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+            <div class="to">
+              <label data-i18n="to"></label>
+              <div class="v" data-i18n="toCity"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="perf" aria-hidden="true"></div>
+
+        <div class="pass-stub">
+          <div>
+            <label data-i18n="date"></label>
+            <div class="v" id="dateVal"></div>
+          </div>
+          <button class="btn" type="button" id="openCheckin">Check-in</button>
+        </div>
+      </article>
+
+      <p class="note reveal" data-i18n="note"></p>
+    </div>
+  </main>
+
+  <!-- ============ CHECK-IN ============ -->
+  <section class="checkin" id="checkin" aria-hidden="true">
+    <button type="button" class="close" id="closeCheckin" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <div class="checkin-inner">
+      <form class="card" id="ciForm" novalidate>
+        <p class="card-title">Check-in</p>
+
+        <div class="row2">
+          <div class="input">
+            <label for="firstName" data-i18n="firstName"></label>
+            <input id="firstName" name="firstName" autocomplete="given-name">
+          </div>
+          <div class="input">
+            <label for="lastName" data-i18n="lastName"></label>
+            <input id="lastName" name="lastName" autocomplete="family-name">
+          </div>
+        </div>
+
+        <div class="input" id="partnerField" hidden>
+          <label for="partner" data-i18n="partnerName"></label>
+          <input id="partner" name="partner" autocomplete="off">
+        </div>
+
+        <fieldset class="status">
+          <label class="opt"><input type="radio" name="status" value="yes"><span data-i18n="optYes"></span></label>
+          <label class="opt"><input type="radio" name="status" value="maybe"><span data-i18n="optMaybe"></span></label>
+          <label class="opt"><input type="radio" name="status" value="no"><span data-i18n="optNo"></span></label>
+        </fieldset>
+
+        <p class="error" id="ciError" role="alert"></p>
+        <button class="btn btn-wide" type="submit" id="ciSubmit" data-i18n="submit"></button>
+      </form>
+
+      <div class="card done" id="ciDone" hidden>
+        <p class="card-title" id="doneTitle"></p>
+        <p class="done-name" id="doneName"></p>
+        <p class="done-msg" id="doneMsg"></p>
+        <button type="button" class="link" id="changeAnswer" data-i18n="change"></button>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
